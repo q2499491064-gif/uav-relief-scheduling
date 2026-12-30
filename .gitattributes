@@ -8,3 +8,4 @@ results/** -text
 solver/03_*/** -text
 *.csv -text
 *.json -text
+*.js text eol=lf
