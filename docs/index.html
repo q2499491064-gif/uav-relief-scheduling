@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="华为杯研究生数学建模竞赛 D 题全国二等奖。交互查看 23 个运输架次如何在 2 架中继机配合下完成山区物资投送。">
+  <title>山区应急投送与中继调度 · 2026 华为杯</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="plan.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 25 12 9l10 16M17 17l6-9 12 17H1"/><circle cx="23" cy="8" r="3" fill="#55dfbf" stroke="none"/><path d="M16 5Q23-2 30 5" stroke="#55dfbf"/></svg> 2026 华为杯 <span>研究生数学建模竞赛 · D 题</span></div>
+  <nav><a href="https://github.com/q2499491064-gif/uav-relief-scheduling/blob/main/paper/paper.pdf">论文 ↗</a><a href="https://github.com/q2499491064-gif/uav-relief-scheduling">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div><div class="eyebrow">全国二等奖　/　参赛角色 · 队长</div>
+    <h1>山区应急投送与中继调度</h1></div>
+    <p>15 个服务区中只有 3 个能直连网关。两架中继机分时覆盖三个站点，运输机该在什么时候起飞？</p>
+  </div>
+  <div class="summary" aria-label="联合调度模型结果">
+    <div><strong>80 <small>/ 80 箱</small></strong>按期送达</div>
+    <div><strong>23 <small>+ 3 架次</small></strong>运输与中继</div>
+    <div><strong>0 <small>秒</small></strong>通信中断</div>
+    <div><strong>+1.41<small>%</small></strong>加权平均送达时刻较 Q2 增幅</div>
+  </div>
+  <section id="explorer">
+    <article class="chart">
+      <div class="bar"><h2>机队时刻表</h2><span>点击运输架次查看详情</span></div>
+      <div class="legend"></div>
+      <div class="scroll"><div id="gantt"></div></div>
+      <div class="examples"><span>关键时刻</span>
+        <button type="button" data-key="T020">T020　北站接入</button>
+        <button type="button" data-key="T010">T010　东西站交接</button>
+      </div>
+    </article>
+    <article class="detail">
+      <div class="bar"><h2>架次详情</h2><select aria-label="选择运输架次" id="choose"></select></div>
+      <div id="info" aria-live="polite"></div>
+    </article>
+  </section>
+  <section class="comparison">
+    <div><div class="eyebrow">决策依据</div><h2>为什么不能先排运输，再补中继？</h2></div>
+    <div class="stories">
+      <div><b>13,639 s</b><h3>只靠网关直连</h3><p>沿用问题二的运输时刻表，受地形遮挡影响，39.3% 的飞行时间没有可用链路，12 箱医疗物资在中断中交接。</p></div>
+      <div><b>200 s</b><h3>固定运输，事后配中继</h3><p>从 441 个可行计划中挑出中断最少的一个，北站仍要到 4,676 秒才建链。飞往 S004 的首个架次早已到达。</p></div>
+      <div><b>0 s</b><h3>联合安排运输与换站</h3><p>根据中继站的服务时段，反推每个架次可以何时出发。T020 在北站建链后才进入需要它保障的航段，六箱物资全部准时送达。</p></div>
+    </div>
+    <p class="note">中断时长按各运输架次的整数秒累计。联合方案另以最长 0.1 秒的区间复核。页面时刻取自保留一位小数的结果表，结论仅适用于赛题仿真。</p>
+  </section>
+  <footer>山区洪涝灾害下无人机运输与通信协同优化　·　2026 <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/tree/main/results">原始结果表 ↗</a></footer>
+</main>
+</body>
+</html>

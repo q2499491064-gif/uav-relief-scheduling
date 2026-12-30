@@ -1,0 +1,20 @@
+# Private competition inputs and generated runs
+solver/D题/
+solver/03_结果/*
+!solver/03_结果/q2/
+!solver/03_结果/q3/
+solver/03_结果/q[23]/*
+!solver/03_结果/q[23]/solution.json
+*.mat
+*.xlsx
+*.zip
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

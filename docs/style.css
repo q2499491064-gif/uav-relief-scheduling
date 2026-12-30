@@ -1,0 +1,85 @@
+:root{color-scheme:dark;--bg:#0c171f;--panel:#12242f;--fg:#eff7f8;--muted:#a5bdca;--line:#28404e;--mint:#55dfbf;--gold:#ffbd63;--violet:#bdacff;--direct:#7db6e0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header,main{width:min(1216px,94%);margin:auto}
+header,.brand,nav,.intro,.bar,footer,.legend,.examples,.summary,.line,.tag{display:flex;align-items:center}
+header,.bar,.intro,footer{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:650;gap:14px}.brand span,nav,.bar span,.examples span,footer,.note{color:var(--muted);font-weight:400;font-size:14px}
+nav{gap:22px}a{text-decoration:none;color:var(--fg)}a:hover{color:var(--mint)}
+.intro{margin:32px 0 26px;align-items:flex-end}
+.eyebrow{color:var(--mint);font-size:14px;font-weight:600;letter-spacing:1.5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.3vw,44px);line-height:1.35;letter-spacing:1px;margin-top:5px}
+h2{font-size:20px;font-weight:650}h3{font-size:17px;font-weight:600}
+.intro p{max-width:425px;color:var(--muted);line-height:1.8;margin-bottom:3px}
+.summary{margin-bottom:24px;border-block:1px solid var(--line);padding:18px 0}
+.summary div{flex:1;border-left:1px solid var(--line);padding-left:4%;font-size:14px;color:var(--muted)}
+.summary div:first-child{padding-left:0;border:0}
+strong{font-size:32px;font-weight:650;color:var(--fg);line-height:1.25}
+.summary strong{display:block;margin-bottom:4px}.summary div:nth-child(3) strong{color:var(--mint)}
+small{font-size:17px;font-weight:500}
+#explorer{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(315px,1fr);gap:18px}
+article{padding:22px 24px 20px;background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}
+.chart{display:flex;flex-direction:column;justify-content:space-between}
+.bar{height:36px}
+.legend,.examples{flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.legend{margin:14px 0 16px}
+.tag{gap:7px;color:#d5e2ea}
+i{display:inline-block;flex:none;width:10px;height:10px;border-radius:3px}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+#gantt{min-width:560px;margin:0 0 10px;font-family:Consolas,"Microsoft YaHei",monospace}
+.line{height:34px;font-size:14px;gap:10px}
+.axis{height:26px;color:var(--muted);font-size:13px}
+.row-id{width:47px;flex:none}.row-id em{font-style:normal;font-weight:bold;color:var(--mint)}
+.track{flex:1;position:relative;height:100%}
+.tick{position:absolute;height:100%;width:1px;background:var(--line)}
+.axis .tick{background:none}
+.tick span{display:block;transform:translateX(-50%);width:max-content}
+.tick:first-child span{transform:none}
+.relay{margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+button,select{font:inherit;border:1px solid #375360;border-radius:7px;color:var(--fg);background:transparent;padding:6px 11px;cursor:pointer}
+select{background:#0f1c25;color:var(--mint);padding:4px 8px;font:600 16px/1.4 Consolas,monospace}
+button:hover,button.active{border-color:var(--mint);color:var(--mint);background:#17383d}
+:focus-visible{outline:3px solid white;outline-offset:2px}
+.flight,.window{position:absolute;display:flex;align-items:center;top:5px;height:24px;padding:0;border:none;border-radius:5px;overflow:hidden;background:#405564;box-shadow:0 0 0 1.4px var(--panel)}
+.flight .fill,.window .fill{position:absolute;top:0;height:100%}
+.flight:hover,.flight.selected,.flight:focus-visible{outline:2px solid #fff;outline-offset:1px;z-index:2}
+.flight span,.window span{position:absolute;z-index:1;color:#081d27;text-shadow:0 0 3px #ffffff85;font:700 14px/1 "Segoe UI",sans-serif;transform:translateX(-50%);white-space:nowrap}
+.window span{font-size:13px}
+.examples{padding-top:16px;gap:10px;border-top:1px solid var(--line);margin-top:8px}
+.examples span{margin-right:6px}.examples button{font-size:13px}
+#info{font-size:14px;color:var(--muted)}
+.route{display:flex;justify-content:space-between;margin:12px 0 3px;font-size:14px}
+.route b{color:var(--fg);font-family:Consolas,monospace;font-size:16px}
+#info svg{width:100%;height:186px;display:block;margin:4px 0;background:#0e1e28;border-radius:9px}
+.metrics{display:flex;justify-content:space-between;margin:10px 0 12px;gap:5px}
+.metrics div{display:grid;font-size:13px}
+.metrics b{font-weight:600;color:var(--fg);font-size:16px}
+.steps{border-top:1px solid var(--line);padding-top:8px}
+.step{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.8}
+.step time{font:14px Consolas,monospace;color:var(--fg);margin-left:auto}
+.callout{line-height:1.65;color:#cce8e4;font-size:14px;margin-top:10px;border-left:2px solid var(--mint);padding-left:12px}
+.comparison{margin:46px 0 36px}.comparison h2{font-size:24px;margin-top:6px}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:24px 0}
+.stories b{font-size:28px;color:var(--gold)}.stories div:last-child b{color:var(--mint)}
+.stories h3{margin:2px 0 8px}.stories p{line-height:1.8;color:#c1d3dc}
+footer{padding:24px 0 38px;border-top:1px solid var(--line)}
+@media(max-width:1060px){
+ #explorer{grid-template-columns:1fr}.detail #info{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+ .detail svg{grid-row:2/4;grid-column:1}.steps{grid-row:2;grid-column:2}.callout{grid-column:2;align-self:start}
+ .intro p{max-width:38%}.detail .metrics{align-self:end;grid-row:1;grid-column:2}.summary div{padding-left:2%}
+}
+@media(max-width:740px){
+ header,main{width:92%}header{padding:15px 0}.brand{gap:8px}.brand span,.bar span{display:none}nav{gap:14px}
+ .intro,.detail #info,.stories,footer{display:block}.intro{margin:22px 0}.intro p{max-width:100%;margin-top:10px;font-size:14px}
+ .summary{display:grid;grid-template-columns:1fr 1fr;row-gap:16px}.summary div{padding-left:16px;font-size:12px}
+ .summary div:nth-child(odd){border:none;padding-left:0}.summary strong{font-size:25px}
+ article{padding:14px}.legend{gap:6px 12px;font-size:12px}.examples span{display:none}.examples button{padding:7px}
+ .stories{padding-top:0}.stories div{margin-top:24px}.comparison{margin-top:30px}.comparison h2{font-size:20px}
+ #gantt{min-width:0}.line{font-size:12px;gap:4px}.row-id{width:28px}.axis .tick:nth-child(even){display:none}
+ .flight span,.window span{font-size:11px}.flight span{font-size:0}.flight span:after{content:attr(data-short);font-size:11px}
+ .bar span{display:inline;font-size:0}.bar span:after{content:"点编号查看架次";font-size:12px}
+ .chart .bar h2{font-size:17px}.examples{gap:6px}.examples button{font-size:12px}
+ .legend{gap:5px 10px}.legend .tag:last-child{flex-basis:100%}
+ footer a{display:block;margin-top:10px}
+}

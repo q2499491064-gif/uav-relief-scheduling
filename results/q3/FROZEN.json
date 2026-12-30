@@ -1,0 +1,75 @@
+{
+ "冻结时间": "2026-09-25 11:35:23",
+ "依据": "D-080：问题三主方案按合并候选池规则重选并装入（09-25 11:35）",
+ "说明": "合并池（ALL、WEN1 两组正式求解流程的全部可行解，按现行公共模块重新精确评价）按 7.6 节规则（δ = 1%）选出；通信两表按 D-074（直连优先）",
+ "方案来源": "final2_P1_T3000:seed2:archive21",
+ "中继计划": [
+  "P1",
+  3000.0
+ ],
+ "指标": {
+  "F2_加权平均送达时刻_s": 2555.464,
+  "Cmax_s": 6164.2,
+  "运输Cmax_s": 6035.2,
+  "中继最晚返回_s": 6164.2,
+  "运输架次数": 23,
+  "中继架次数": 3,
+  "总能耗_kWh": 71.0144,
+  "中继能耗_kWh": 3.1795,
+  "通信中断总时长_s": 0.0
+ },
+ "F2_star_s": 2536.587,
+ "Cmax_star_s": 6121.6,
+ "候选来源": {
+  "WEN1": [
+   "q3_main",
+   "stage2",
+   "final",
+   "final2",
+   "final3",
+   "commcost",
+   "scan",
+   "scan2",
+   "scan3",
+   "scan4",
+   "confirm1",
+   "confirm2",
+   "cmp（本目录 frozen_cmp_runs.json，即 _backup/q3_joint_WEN1/runs.json）"
+  ],
+  "ALL": [
+   "confirm1",
+   "confirm2",
+   "altsites2",
+   "feasv",
+   "scanA",
+   "fineA",
+   "fineA13",
+   "finalA",
+   "finalA2",
+   "commcostA",
+   "cmp（_backup/q3_ALL_P7_T1400/frozen_cmp_runs.json）"
+  ]
+ },
+ "模型": "W270-ds1.5",
+ "SHA256": {
+  "solution.json": "16b5c4054b3dfc57daf3e1767ec89ae1fd51cdea731e4fbb150a9891b7034d72",
+  "metrics.json": "92768544371e96edef2225b909d00514bce8b87b896241c672c2d9e6746bbd43",
+  "sorties.csv": "1ed6060c57246dd500f79534907fa4bf66eb87e695eebab2c5342699d31be888",
+  "relay_sorties.csv": "70ae20b439e471a529e3a4d0d61ccd5303034de25addf6a487b5cd5ec66eac50",
+  "comm_phases.csv": "82cacc3d6216ab5b7312400bb3d7cab237fd2b5d321ad8cc73e82c9dcb8a9290",
+  "deliveries.csv": "9fc4c07191816c2f6676413a6d61b18bec75d58c61473a1c590291611a81b2fa",
+  "candidates.csv": "96ff1ba38dc31a76337431b82162a5242e383d6aaf46da3c8ac0f098ae56ba1e"
+ },
+ "更新记录": [
+  {
+   "时间": "2026-09-25 11:35:23",
+   "依据": "D-080",
+   "内容": "原主方案（ALL 组）的冻结记录见 _backup/q3_ALL_P7_T1400/FROZEN.json"
+  },
+  {
+   "时间": "2026-09-25 12:24:39",
+   "依据": "D-081",
+   "内容": "总能耗改为运输原值与中继原值求和后只舍入一次（q3/output_q3.py）：71.0143 → 71.0144；按 solution.json 重建，只 metrics.json 变（总能耗与生成时间），其余结果文件逐字节不变"
+  }
+ ]
+}
