@@ -2,55 +2,270 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="华为杯研究生数学建模竞赛 D 题全国二等奖。交互查看 23 个运输架次如何在 2 架中继机配合下完成山区物资投送。">
-  <title>山区应急投送与中继调度 · 2026 华为杯</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="plan.js"></script>
-  <script defer src="app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 华为杯研究生数学建模竞赛 D 题全国二等奖：山区洪涝灾害下无人机运输与通信中继协同调度交互回放与论文原图展示。">
+  <title>山区应急投送与中继协同调度 · 2026 华为杯全国二等奖</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="plan.js?v=4"></script>
+  <script defer src="model.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
-<header>
-  <div class="brand"><svg width="34" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 25 12 9l10 16M17 17l6-9 12 17H1"/><circle cx="23" cy="8" r="3" fill="#55dfbf" stroke="none"/><path d="M16 5Q23-2 30 5" stroke="#55dfbf"/></svg> 2026 华为杯 <span>研究生数学建模竞赛 · D 题</span></div>
-  <nav><a href="https://github.com/q2499491064-gif/uav-relief-scheduling/blob/main/paper/paper.pdf">论文 ↗</a><a href="https://github.com/q2499491064-gif/uav-relief-scheduling">GitHub ↗</a></nav>
-</header>
-<main>
-  <div class="intro">
-    <div><div class="eyebrow">全国二等奖　/　参赛角色 · 队长</div>
-    <h1>山区应急投送与中继调度</h1></div>
-    <p>15 个服务区中只有 3 个能直连网关。两架中继机分时覆盖三个站点，运输机该在什么时候起飞？</p>
-  </div>
-  <div class="summary" aria-label="联合调度模型结果">
-    <div><strong>80 <small>/ 80 箱</small></strong>按期送达</div>
-    <div><strong>23 <small>+ 3 架次</small></strong>运输与中继</div>
-    <div><strong>0 <small>秒</small></strong>通信中断</div>
-    <div><strong>+1.41<small>%</small></strong>加权平均送达时刻较 Q2 增幅</div>
-  </div>
-  <section id="explorer">
-    <article class="chart">
-      <div class="bar"><h2>机队时刻表</h2><span>点击运输架次查看详情</span></div>
-      <div class="legend"></div>
-      <div class="scroll"><div id="gantt"></div></div>
-      <div class="examples"><span>关键时刻</span>
-        <button type="button" data-key="T020">T020　北站接入</button>
-        <button type="button" data-key="T010">T010　东西站交接</button>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg viewBox="0 0 44 36" width="40" height="34" aria-hidden="true" fill="none" stroke-linejoin="round">
+          <path d="M2 30 14 11l12 19H2Z" stroke="#3ee5c0" stroke-width="2.8"/>
+          <path d="m18 18 8-13 16 25H31" stroke="#edf6f9" stroke-width="2.8"/>
+          <circle cx="26" cy="5" r="3.6" fill="#3ee5c0" stroke="#071118" stroke-width="1.5"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title"><b>2026 华为杯</b><em>全国二等奖</em></div>
+          <span>第二十三届中国研究生数学建模竞赛 · D 题</span>
+        </div>
       </div>
-    </article>
-    <article class="detail">
-      <div class="bar"><h2>架次详情</h2><select aria-label="选择运输架次" id="choose"></select></div>
-      <div id="info" aria-live="polite"></div>
-    </article>
-  </section>
-  <section class="comparison">
-    <div><div class="eyebrow">决策依据</div><h2>为什么不能先排运输，再补中继？</h2></div>
-    <div class="stories">
-      <div><b>13,639 s</b><h3>只靠网关直连</h3><p>沿用问题二的运输时刻表，受地形遮挡影响，39.3% 的飞行时间没有可用链路，12 箱医疗物资在中断中交接。</p></div>
-      <div><b>200 s</b><h3>固定运输，事后配中继</h3><p>从 441 个可行计划中挑出中断最少的一个，北站仍要到 4,676 秒才建链。飞往 S004 的首个架次早已到达。</p></div>
-      <div><b>0 s</b><h3>联合安排运输与换站</h3><p>根据中继站的服务时段，反推每个架次可以何时出发。T020 在北站建链后才进入需要它保障的航段，六箱物资全部准时送达。</p></div>
+      <nav aria-label="外部链接">
+        <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/blob/main/paper/paper.pdf" target="_blank" rel="noopener">论文全文 <span>↗</span></a>
+        <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/blob/main/results/%E6%A0%A1%E9%AA%8C%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">52 项校验 <span>↗</span></a>
+        <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/tree/main/docs" target="_blank" rel="noopener">演示源码 <span>↗</span></a>
+        <a class="git" href="https://github.com/q2499491064-gif/uav-relief-scheduling" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
     </div>
-    <p class="note">中断时长按各运输架次的整数秒累计。联合方案另以最长 0.1 秒的区间复核。页面时刻取自保留一位小数的结果表，结论仅适用于赛题仿真。</p>
-  </section>
-  <footer>山区洪涝灾害下无人机运输与通信协同优化　·　2026 <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/tree/main/results">原始结果表 ↗</a></footer>
-</main>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow">30 m DEM 地形视距 · ALNS 联合优化 · 零中断中继接力</div>
+        <h1>山区洪涝灾害下无人机运输与通信协同调度</h1>
+        <p>8 架运输机在 2 架动态换站中继机配合下，将 80 箱应急物资跨山投送至 15 个服务区。拖动时间轴或点击关键时刻，沿真实 30 m DEM 地形回放全程 6,164.2 秒协同轨迹。</p>
+      </div>
+      <div class="kpis" aria-label="核心仿真指标">
+        <div class="kpi"><strong>80<small> / 80</small></strong><span>按期交付货箱</span></div>
+        <div class="kpi accent"><strong>0<small> s</small></strong><span>全程通信中断</span></div>
+        <div class="kpi" title="0.1 s 步长保守区间复核，无未证区间与反例"><strong>344,361</strong><span>0.1s 复核区间</span></div>
+        <div class="kpi" title="相对于不考虑通信的 Q2 最优运输方案"><strong>+1.41<small>%</small></strong><span>联合调度代价</span></div>
+      </div>
+    </section>
+
+    <section id="replay" aria-label="联合调度动态仿真回放">
+      <div class="theatre panel">
+        <div id="map" class="theme-dark">
+          <div id="terrain" aria-hidden="true"></div>
+          <svg id="scene" viewBox="0 0 850 642" role="group" aria-label="镇龙乡 30 m DEM 航线与中继拓扑动态回放图，北向上">
+            <defs>
+              <pattern id="grid" width="85" height="85" patternUnits="userSpaceOnUse">
+                <path d="M85 0H0V85" fill="none" stroke="#8ad3ea" stroke-opacity=".11" stroke-width="1"/>
+              </pattern>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <g id="uav-icon">
+                <path d="M-8-8 8 8M8-8-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="-8" cy="-8" r="3.8" fill="#071118" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="8" cy="-8" r="3.8" fill="#071118" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="-8" cy="8" r="3.8" fill="#071118" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="8" cy="8" r="3.8" fill="#071118" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M0-7.5 4.2 5.5 0 3-4.2 5.5Z" fill="currentColor"/>
+              </g>
+            </defs>
+            <rect width="850" height="642" fill="url(#grid)"/>
+            <g id="paths"></g>
+            <g id="links"></g>
+            <g id="nodes"></g>
+            <g id="stations"></g>
+            <g id="planes"></g>
+          </svg>
+
+          <div class="map-toolbar">
+            <div class="modes" role="group" aria-label="地图图层控制">
+              <button type="button" id="toggleLinks" aria-pressed="true">通信链路</button>
+              <button type="button" id="toggleRoutes" aria-pressed="true">飞行航线</button>
+              <button type="button" id="toggleTheme" aria-pressed="false" title="切换深色战术底图与论文浅色山影底图">浅色地形</button>
+            </div>
+            <button type="button" id="expand" aria-label="放大或还原地图" title="放大或还原回放视图">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+              <span>放大</span>
+            </button>
+          </div>
+
+          <div class="map-meta-tl" aria-hidden="true">
+            <div class="north">
+              <span>N</span>
+              <svg width="16" height="20" viewBox="0 0 20 24"><path fill="#edf6f9" d="M10 1 18 22 10 17 2 22Z"/><path fill="#5f8396" d="M10 1V17L2 22Z"/></svg>
+            </div>
+          </div>
+
+          <div class="scale-bar" aria-hidden="true">
+            <div class="scale-line"><span></span><span></span></div>
+            <div class="scale-labels"><span>0</span><span>1</span><span>2 km</span></div>
+          </div>
+
+          <div id="mapLegend" aria-label="图例"></div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat"><span class="pulse-dot"></span>在空运输 <b id="air">—</b><small>架</small></div>
+          <div class="stat">网关直连 <b id="direct">—</b><small>架</small></div>
+          <div class="stat">中继保障 <b id="indirect">—</b><small>架</small></div>
+          <div class="stat">在线中继 <b id="activeRelays">—</b></div>
+          <div class="stat delivery-stat">
+            <div class="delivery-text">已交付 <b id="delivered">0</b><small> / 80 箱</small></div>
+            <div class="progress-track"><div id="deliveryBar"></div></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="transport-btns">
+            <button id="play" type="button" title="播放或暂停（空格键）" aria-label="播放">
+              <svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path id="playIcon" d="M6 3 19 11 6 19Z"/></svg>
+            </button>
+            <button id="stepBack" type="button" title="后退 15 秒（←）" aria-label="后退 15 秒">−15s</button>
+            <button id="stepFwd" type="button" title="前进 15 秒（→）" aria-label="前进 15 秒">+15s</button>
+            <button id="restart" type="button" title="回到起点 0 s" aria-label="回到起点">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5v6h6M4 11a8 8 0 1 1 2 5.6"/></svg>
+            </button>
+          </div>
+          <div class="clock"><output id="clock" for="seek">4907.0</output><small> / 6164.2 s</small></div>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="6164.2" step="0.1" value="4907" id="seek" aria-label="回放时刻（秒）">
+            <div id="pins"></div>
+          </div>
+          <select id="speed" aria-label="播放倍速">
+            <option value="1">1×</option>
+            <option value="10">10×</option>
+            <option value="30">30×</option>
+            <option value="60" selected>60×</option>
+            <option value="120">120×</option>
+            <option value="240">240×</option>
+          </select>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel events">
+          <div class="heading">
+            <h2>换站接力 · 关键时刻</h2>
+            <a href="#figures" class="sub">对照图 7-7 ↓</a>
+          </div>
+          <div id="moments" role="group" aria-label="论文图 7-7 三个关键时刻"></div>
+          <p id="comment"></p>
+        </div>
+
+        <div class="panel inspector">
+          <div class="heading">
+            <h2>架次详情</h2>
+            <div class="picker">
+              <button type="button" id="prev" aria-label="上一架次">‹</button>
+              <select aria-label="选择运输架次" id="choose"></select>
+              <button type="button" id="next" aria-label="下一架次">›</button>
+            </div>
+          </div>
+          <div id="info"></div>
+          <div id="stage"></div>
+          <div id="cargo"></div>
+          <div id="segments"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel schedule" id="schedule">
+      <div class="heading">
+        <div>
+          <h2>联合调度时序与中继并发负载</h2>
+          <span class="sub">拖动或点击时间轴可即时定位；点击运输架次切换高亮航线</span>
+        </div>
+        <label class="toggle-chip">
+          <input type="checkbox" id="showPacks" checked>
+          <span>显示能源组件 RE01–RE03</span>
+        </label>
+      </div>
+      <div id="legend"></div>
+      <div class="gantt-shell">
+        <div class="gantt-inner">
+          <div id="gantt"></div>
+          <div class="chart-divider">
+            <span class="row-id chart-label">并发<br>负载</span>
+            <div class="load-chart-wrap" id="loadChartWrap" title="点击或拖动可定位时刻">
+              <svg id="loadChart" viewBox="0 0 1000 108" preserveAspectRatio="none" aria-label="逐秒在空运输机通信保障构成与单站峰值负载"></svg>
+              <div class="load-caption">在空保障构成（堆叠面积） · 虚线为单站零中断峰值上限 c = 5</div>
+            </div>
+          </div>
+          <div id="playhead" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <div class="section-head">
+        <h2>为什么必须联合优化？</h2>
+        <p class="sub">在题设 30 m DEM 视距与双向链路预算下，将问题三联合调度与固定运输对照实验对比</p>
+      </div>
+      <div class="compare">
+        <article class="compare-card">
+          <div class="tag-pill warn">无中继基线</div>
+          <h3>只靠网关 G01 直连</h3>
+          <div class="big-num warn">13,639 <small>s</small></div>
+          <p>沿用问题二最优运输计划，受地形遮挡影响总飞行时间的 <b>39.3%</b> 失联，12 箱高优先医疗物资在中断期间交接。</p>
+        </article>
+        <article class="compare-card">
+          <div class="tag-pill caution">两阶段事后匹配</div>
+          <h3>固定运输，再补中继</h3>
+          <div class="big-num caution">200 <small>s</small></div>
+          <p>在所选站组下穷举 <b>441 个</b> 可行中继计划，中断最少方案仍须 4,676 s 才启用北站，首架 S004 运机早已飞过。</p>
+        </article>
+        <article class="compare-card highlight">
+          <div class="tag-pill ok">本文联合优化</div>
+          <h3>换站时刻与航线联合排程</h3>
+          <div class="big-num ok">0 <small>s</small></div>
+          <p>将沿程通信窗口映射为可行出发时段集合 𝓕<sub>p</sub>，T020 在北站建链后 0.1 s 切入，加权平均送达仅增 <b>35.41 s（+1.41%）</b>。</p>
+        </article>
+      </div>
+
+      <div class="gallery panel">
+        <div class="heading gallery-head">
+          <div>
+            <h2>论文核心高清原图</h2>
+            <span class="sub" id="figMeta">论文第 51 页 · 点击图片可全屏放大检视</span>
+          </div>
+          <a class="sub open-raw" id="original" href="figures/fig-7-7.png" target="_blank" rel="noopener">新窗口打开原图 ↗</a>
+        </div>
+        <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="切换论文原图"></div>
+        <figure class="fig-stage">
+          <button type="button" class="fig-zoom-btn" id="figZoomBtn" title="点击全屏放大查看原图">
+            <img id="figure" src="figures/fig-7-7.png" alt="换站接力的三个关键时刻">
+            <span class="zoom-hint">点击放大检视</span>
+          </button>
+          <figcaption>
+            <strong id="figTitle"></strong>
+            <span id="figCaption"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>2026 华为杯研究生数学建模竞赛 D 题 · 全国二等奖</strong>
+        <span>三人团队共同完成 · 参赛角色：队长（调度架构设计与核心求解器开发） · 快捷键：空格播放 / ←→ 微调 / 1–3 切换关键时刻</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/tree/main/results" target="_blank" rel="noopener">公开结果表 ↗</a>
+        <a href="https://github.com/q2499491064-gif/uav-relief-scheduling/tree/main/solver" target="_blank" rel="noopener">求解器源码 ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="论文原图全屏预览">
+    <div class="lb-bar">
+      <strong id="lbTitle"></strong>
+      <div class="lb-actions">
+        <a id="lbRaw" href="#" target="_blank" rel="noopener">下载 / 原尺寸 ↗</a>
+        <button type="button" id="lbClose" aria-label="关闭预览">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="lb-body"><img id="lbImg" src="" alt=""></div>
+  </dialog>
 </body>
 </html>

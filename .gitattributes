@@ -1,11 +1,14 @@
 * text=auto
 *.py text eol=lf
 *.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
 *.pdf binary
 *.png binary
+*.jpg binary
 # Frozen tables and solutions have byte-level checksums in the competition reports.
 results/** -text
 solver/03_*/** -text
 *.csv -text
 *.json -text
-*.js text eol=lf
